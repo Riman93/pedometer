@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Welcome{% if current_user.is_authenticated %}, {{ current_user.username }}{% endif %}!</h2>
+
+{% if current_user.is_authenticated %}
+    <div class="mb-3">
+        <a href="/add_steps" class="btn btn-success">Add Steps</a>
+        <a href="/me" class="btn btn-info" target="_blank">My Info (JSON)</a>
+    </div>
+
+    {% if steps %}
+    <h4>Recent Steps:</h4>
+    <ul>
+        {% for step in steps %}
+        <li>{{ step.datetime.strftime('%Y-%m-%d') }}: {{ step.steps }} steps</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No steps recorded yet.</p>
+    {% endif %}
+
+    <div class="mt-4">
+        <h5>Quick Stats:</h5>
+        <a href="/me/week" class="btn btn-sm btn-outline-primary">This Week</a>
+        <a href="/me/month" class="btn btn-sm btn-outline-primary">This Month</a>
+    </div>
+{% else %}
+    <p>Please <a href="/login">login</a> or <a href="/registration">register</a>.</p>
+{% endif %}
+{% endblock %}
